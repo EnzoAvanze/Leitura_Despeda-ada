@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aventura no Livro</title>
+    <link rel="stylesheet" href="final.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="site">
+    <div class="container">
+        <video class="input_video" autoplay playsinline></video>
+        <canvas class="output_canvas"></canvas>
+        <div class="loading">
+            <div class="spinner"></div>
+            <div class="message">Carregando Câmera...</div>
+        </div>
+    </div>
+</div>
+
+<div id="cursor"></div>
+
+<div id="book">
+    <div class="bookWrapper centerClass">
+        <div class="bookBg"></div>
+        <div class="centerClass pageBg"></div>
+        <div class="spineCenter"></div>
+        
+        <div class="pageWrapper">
+            
+            <div class="page">
+                <div class="pageFace front">
+                    <br><br>
+                    <h1>Despedaçada</h1>
+                    <p style="text-align: center; font-style: italic; margin-top: 40px; text-indent: 0;">"Se você tivesse uma segunda chance, o que faria?"</p>
+                    <p style="text-align: center; margin-top: 30px; font-weight: bold; text-indent: 0;">Autora: Teri Terry</p>
+                </div>
+                <div class="pageFace back">
+                    <h1>O Mundo</h1>
+                    <p>Em um futuro distópico no Reino Unido, o governo encontrou uma solução drástica para lidar com adolescentes rebeldes ou criminosos: a <strong>Reinicialização</strong>.</p>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="pageFace front">
+                    <h1 style="font-size: 22px;">A Sociedade</h1>
+                    <p>A sociedade vive sob o controle estrito de um regime autoritário que promete paz e segurança absoluta. Porém, tudo isso vem a um custo terrível para a liberdade e a identidade individual.</p>
+                </div>
+                <div class="pageFace back">
+                    <h1 style="font-size: 22px;">O Processo</h1>
+                    <p>Em vez da prisão, os jovens infratores têm suas memórias completamente apagadas. Suas personalidades e seus passados são deletados pelo governo de forma irreversível.</p>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="pageFace front">
+                    <h1 style="font-size: 22px;">Nova Vida</h1>
+                    <p>Eles recebem uma nova identidade, uma família adotiva e a chance de recomeçar do zero. Mas o preço é alto: eles devem ser obedientes e, acima de tudo, manterem-se sempre felizes.</p>
+                </div>
+                <div class="pageFace back">
+                    <h1>Kyla</h1>
+                    <p>Kyla é uma adolescente Reiniciada. Ela acorda no hospital sem lembrar de nada sobre quem era, não sabe quem são seus pais biológicos ou o crime que cometeu para estar ali.</p>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="pageFace front">
+                    <h1 style="font-size: 22px;">A Falha</h1>
+                    <p>No entanto, Kyla é diferente dos outros. A reinicialização não funcionou perfeitamente. Ela é assombrada por pesadelos aterrorizantes e possui instintos de defesa que não deveria ter.</p>
+                </div>
+                <div class="pageFace back">
+                    <h1>O Levo</h1>
+                    <p>Todo Reiniciado é obrigado a usar um bracelete no pulso chamado <strong>Levo</strong>. Este dispositivo tecnológico monitora constantemente seus níveis de emoção e estresse.</p>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="pageFace front">
+                    <h1 style="font-size: 22px;">Controle Vital</h1>
+                    <p>Se Kyla ficar muito triste ou com raiva, o nível do Levo cai. Se chegar a zero, o bracelete causa um apagão ou a morte. Ela precisa forçar uma felicidade artificial para sobreviver.</p>
+                </div>
+                <div class="pageFace back">
+                    <h1>Os Lorders</h1>
+                    <p>A ordem é mantida pelos Lorders, uma força policial implacável vestida de preto. Eles silenciam e desaparecem com qualquer pessoa que ouse questionar o sistema.</p>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="pageFace front">
+                    <h1>O Mistério</h1>
+                    <p>Quem era Kyla antes de ser despedaçada pelo governo?</p>
+                    <p>Em um jogo onde cada emoção verdadeira pode ser a última, ela precisa descobrir quem realmente é.</p>
+                </div>
+                <div class="pageFace back">
+                    <div style="text-align: center; margin-top: 100px;">
+                        <h1 style="border: none;">Trilogia Slated</h1>
+                        <p style="text-align: center; text-indent: 0; font-style: italic;">Você sobreviveu à leitura.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="nextPageBtn">➡</div>
+<div id="prevPageBtn">⬅</div>
+<div id="customUI">
+    <div id="colorPanel" class="ui-panel left-panel">
+        <h3>Cor</h3>
+        <div class="menu-btn color-btn" style="background: cyan;" data-color="cyan"></div>
+        <div class="menu-btn color-btn" style="background: #ff3366;" data-color="#ff3366"></div>
+        <div class="menu-btn color-btn" style="background: #39ff14;" data-color="#39ff14"></div>
+        <div class="menu-btn color-btn" style="background: #ffcc00;" data-color="#ffcc00"></div>
+    </div>
+    
+    <div id="sizePanel" class="ui-panel right-panel">
+        <h3>Tamanho</h3>
+        <div class="menu-btn size-btn" id="sizePlus">+</div>
+        <div class="menu-btn size-btn" id="sizeMinus">-</div>
+    </div>
+    
+    <div id="startPanel" class="ui-panel bottom-panel">
+        <div class="menu-btn" id="startBtn">COMEÇAR</div>
+    </div>
+</div>
+<div id="iceScreen">
+    <canvas id="crackCanvas"></canvas>
+    <div id="iceText">
+        ❄ Tela congelada ❄<br>
+        Feche a mão para quebrar o gelo
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
